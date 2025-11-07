@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Estudo de Caso Front-End</title>
+  <meta name="description" content="Estudo de caso: Criação de uma aplicação em Front-End para uma API, gerando cards dinâmicos de Pokémon usando HTML, CSS e JavaScript."/>
+  <script src="JS/Pokemon.js" defer></script>
+  <link rel="stylesheet" href="CSS/styles.css">
+  <link rel="preconnect" href="https://raw.githubusercontent.com">
+  <link rel="preconnect" href="https://pokeapi.co">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <h1>Estudo de Caso Front-End: Pokédex PokeAPI</h1>
+        <div class="controls">
+          <label for="search">Buscar:</label>
+          <input id="search" type="search" placeholder="nome ou #id (ex: 01 )" aria-label="Buscar Pokémon"/>
+          <button id="btnSearch" class="btn">Pesquisar</button>
+          <button id="btnClear" class="btn btn-secondary" title="Limpar busca">Limpar</button>
+        </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="info">
+      <p>Criação de uma aplicação em Front-End para uma API.</a>
+    </section>
+
+    <section id="cards" class="grid" aria-live="polite">
+      <!-- Cartões gerados -->
+    </section>
+
+    <div class="actions">
+      <button id="btnLoadMore" class="btn">Carregar mais</button>
+    </div>
+
+    <template id="cardTemplate">
+      <article class="card">
+        <div class="card-media">
+          <img class="sprite" alt="Sprite do Pokémon"/>
+        </div>
+        <div class="card-body">
+          <h2 class="name"></h2>
+          <p class="meta">
+            <span class="pill id"></span>
+            <span class="pill types"></span>
+          </p>
+        </div>
+      </article>
+    </template>
+
+    <div id="loading" class="loading" hidden role="status" aria-live="assertive">
+      <span class="spinner" aria-hidden="true"></span> Carregando...
+    </div>
+    <div id="toast" class="toast" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <h3>Estudo de Caso, UniFECAF.</h3>
+      <h4>Renato Soares Iauch</h4>
+      <h5>Fonte de dados: PokeAPI.</h5>
+    </div>
+  </footer>
+
+</body>
+</html>
